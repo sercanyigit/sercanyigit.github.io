@@ -4,42 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sercan Yiğit — Mobil Oyunlar</title>
-<meta name="description" content="Sercan Yiğit tarafından geliştirilen mobil oyunlar.">
+<meta name="description" content="Sercan Yiğit tarafından geliştirilen mobil oyunlar: Frogmaster, Superminer, RECOIL ve Pivot Rush.">
+<meta name="theme-color" content="#0b1729">
+<link rel="canonical" href="https://sercanyigit.github.io/">
+<link rel="icon" href="img/frogmaster-ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="font.css">
 <style>
-  :root { --bg:#0b1622; --card:#12212f; --text:#e8f1f5; --muted:#8fa6b4; --accent:#33b8a6; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         background: var(--bg); color: var(--text); line-height: 1.55; }
-  main { max-width: 720px; margin: 0 auto; padding: 56px 20px 40px; }
-  h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.01em; }
-  .lead { color: var(--muted); margin: 0 0 36px; }
-  h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; }
-  .game { display:flex; align-items:center; gap:16px; background: var(--card);
-          border-radius: 14px; padding: 18px 20px; text-decoration:none; color: inherit;
-          border: 1px solid #1c3243; transition: border-color .15s; }
-  .game:hover { border-color: var(--accent); }
-  .dot { width: 44px; height: 44px; border-radius: 12px; flex: none;
-         background: radial-gradient(circle at 35% 35%, #5fe0cf, var(--accent) 60%, #1d7f73); }
-  .game strong { display:block; font-size: 1.1rem; }
-  .game span { color: var(--muted); font-size: 0.92rem; }
-  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
+  body { margin: 0; background: #17181b; color: #fff; line-height: 1.45;
+         font-family: Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1, h2, p { margin: 0; }
+  .kap, .ic { width: min(1080px, 100% - 48px); margin-inline: auto; }
+
+  /* Gece gökyüzü: başlıktan ilk oyuna kesintisiz iner */
+  header { position: relative; background: #0b1729; padding: 72px 0 40px; }
+  header::after { content: ""; position: absolute; inset: 0 0 0 55%; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 8% 22%, #fff 1.5px, transparent 2.2px),
+      radial-gradient(circle at 21% 64%, #9fd8e6 1.0px, transparent 1.7px),
+      radial-gradient(circle at 30% 12%, #9fd8e6 1.0px, transparent 1.7px),
+      radial-gradient(circle at 43% 40%, #fff 1.5px, transparent 2.2px),
+      radial-gradient(circle at 52% 78%, #9fd8e6 1.0px, transparent 1.7px),
+      radial-gradient(circle at 61% 20%, #9fd8e6 1.0px, transparent 1.7px),
+      radial-gradient(circle at 70% 55%, #fff 1.5px, transparent 2.2px),
+      radial-gradient(circle at 79% 88%, #9fd8e6 1.0px, transparent 1.7px),
+      radial-gradient(circle at 86% 30%, #9fd8e6 1.0px, transparent 1.7px),
+      radial-gradient(circle at 94% 66%, #fff 1.5px, transparent 2.2px); }
+  h1 { font-size: clamp(2.75rem, 8vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: -.025em; }
+  header p { margin-top: 16px; font-size: 1.25rem; font-weight: 600; color: #cfe6ee; }
+  header p + p { margin-top: 2px; font-size: 1rem; color: #93b3c1; }
+
+  .oyun { position: relative; background: var(--zemin); color: var(--yazi); overflow: hidden; }
+  .ic { display: grid; grid-template-columns: 144px 1fr 270px; gap: 36px; align-items: center; min-height: 340px; }
+  .ikon { display: block; width: 144px; height: 144px; border-radius: 32px; box-shadow: 0 0 0 4px var(--cerceve); }
+  .yazi { padding: 40px 0; }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 900; line-height: 1.05; letter-spacing: -.015em; }
+  .yazi p { max-width: 44ch; margin-top: 10px; font-size: 1.125rem; font-weight: 700; }
+  .yazi .en { margin-top: 4px; font-size: .95rem; font-weight: 600; color: var(--soluk); }
+  .sahne { display: block; align-self: end; width: 270px; height: 297px; object-fit: cover; object-position: top;
+           border: 6px solid var(--cerceve); border-bottom: 0; border-radius: 28px 28px 0 0; }
+  .dugme { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px;
+           background: var(--dugme); color: var(--dugme-yazi); font-weight: 800; text-decoration: none; }
+  .dugme::after { content: ""; position: absolute; inset: 0; } /* şeridin tamamı tıklanır */
+  .oyun:hover .dugme { text-decoration: underline; text-underline-offset: 4px; }
+  .dugme:focus-visible { outline: 3px solid var(--yazi); outline-offset: 4px; }
+
+  .frogmaster { --zemin: linear-gradient(#0b1729, #14405a); --yazi: #fff; --soluk: #b5d3dd; --cerceve: #5fe0cf; --dugme: #5fe0cf; --dugme-yazi: #0b1729; }
+  .superminer { --zemin: #7d4128; --yazi: #fff6e6; --soluk: #f3d3b8; --cerceve: #ffc93c; --dugme: #ffc93c; --dugme-yazi: #3a1c10; }
+  .recoil     { --zemin: #150f3d; --yazi: #fff; --soluk: #bdb8ea; --cerceve: #45e6ff; --dugme: #45e6ff; --dugme-yazi: #0c0828; }
+  .pivotrush  { --zemin: #ff6b1a; --yazi: #17181b; --soluk: #38200f; --cerceve: #17181b; --dugme: #17181b; --dugme-yazi: #fff; }
+
+  footer { padding: 34px 0 40px; color: #b9bcc2; font-weight: 600; position: relative; }
+  footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px;
+    background: repeating-linear-gradient(-45deg, #17181b 0 14px, #ffc93c 14px 28px); }
+
+  @media (max-width: 860px) {
+    .ic { grid-template-columns: 112px 1fr; gap: 24px; min-height: 0; }
+    .ikon { width: 112px; height: 112px; border-radius: 26px; }
+    .sahne { display: none; }
+  }
+  @media (max-width: 520px) {
+    header { padding: 52px 0 24px; }
+    header::after { inset: 0 0 auto; height: 48px; }
+    .kap, .ic { width: calc(100% - 36px); }
+    .ic { grid-template-columns: 80px 1fr; gap: 18px; align-items: start; }
+    .ikon { width: 80px; height: 80px; border-radius: 19px; margin-top: 32px; box-shadow: 0 0 0 3px var(--cerceve); }
+    .yazi { padding: 30px 0 34px; }
+    .yazi p { font-size: 1.03rem; }
+    .yazi .en { font-size: .9rem; }
+  }
 </style>
 </head>
 <body>
+<header>
+  <div class="kap">
+    <h1>Sercan Yiğit</h1>
+    <p>Tek parmakla oynanan mobil oyunlar</p>
+    <p lang="en">One-finger mobile games</p>
+  </div>
+</header>
 <main>
-  <h1>Sercan Yiğit</h1>
-  <p class="lead">Mobil oyunlar · Mobile games</p>
-
-  <h2>Oyunlar · Games</h2>
-  <a class="game" href="https://play.google.com/store/apps/details?id=com.sercanyigit.frogmaster">
-    <div class="dot" aria-hidden="true"></div>
-    <div>
-      <strong>FROGMASTER</strong>
-      <span>Kıvrık diliyle böcek avlayan kurbağa · Google Play</span>
+  <article class="oyun frogmaster">
+    <div class="ic">
+      <img class="ikon" src="img/frogmaster-ikon.svg" width="144" height="144" alt="Frogmaster uygulama ikonu">
+      <div class="yazi">
+        <h2>Frogmaster</h2>
+        <p>Dokun, kıvrık dilini fırlat, böcekleri yakala. Kırmızı halkalılardan kaç!</p>
+        <p class="en" lang="en">Flick your curly tongue, catch the bugs and dodge the red-ringed ones.</p>
+        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.frogmaster" aria-label="Frogmaster: Google Play'de aç">Google Play'de aç</a>
+      </div>
+      <img class="sahne" src="img/frogmaster-oyun.svg" width="270" height="297" alt="Frogmaster oyunundan bir sahne">
     </div>
-  </a>
+  </article>
 
-  <footer>© 2026 Sercan Yiğit</footer>
+  <article class="oyun superminer">
+    <div class="ic">
+      <img class="ikon" src="img/superminer-ikon.svg" width="144" height="144" alt="Superminer uygulama ikonu">
+      <div class="yazi">
+        <h2>Superminer</h2>
+        <p>Kazmanı sapan gibi fırlat, kayaları kır, elmasları topla ve derine in!</p>
+        <p class="en" lang="en">Fling your pickaxe like a slingshot, smash rocks and dig deeper.</p>
+        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.superminer" aria-label="Superminer: Google Play'de aç">Google Play'de aç</a>
+      </div>
+      <img class="sahne" src="img/superminer-oyun.svg" width="270" height="297" alt="Superminer oyunundan bir sahne">
+    </div>
+  </article>
+
+  <article class="oyun recoil">
+    <div class="ic">
+      <img class="ikon" src="img/recoil-ikon.svg" width="144" height="144" alt="RECOIL uygulama ikonu">
+      <div class="yazi">
+        <h2>RECOIL</h2>
+        <p>Dokun, geri tep, yüksel! Alevlerden kaç, neon engellerin arasından tırman.</p>
+        <p class="en" lang="en">Tap, recoil and rise. Escape the flames and climb past neon obstacles.</p>
+        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.recoil" aria-label="RECOIL: Google Play'de aç">Google Play'de aç</a>
+      </div>
+      <img class="sahne" src="img/recoil-oyun.svg" width="270" height="297" alt="RECOIL oyunundan bir sahne">
+    </div>
+  </article>
+
+  <article class="oyun pivotrush">
+    <div class="ic">
+      <img class="ikon" src="img/pivotrush-ikon.svg" width="144" height="144" alt="Pivot Rush uygulama ikonu">
+      <div class="yazi">
+        <h2>Pivot Rush</h2>
+        <p>Basılı tut, köşedeki pivota kilitlen, savrul ve tam zamanında bırak!</p>
+        <p class="en" lang="en">Hold to hook the corner pivot, swing around and let go in time.</p>
+        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.pivotrush" aria-label="Pivot Rush: Google Play'de aç">Google Play'de aç</a>
+      </div>
+      <img class="sahne" src="img/pivotrush-oyun.svg" width="270" height="297" alt="Pivot Rush oyunundan bir sahne">
+    </div>
+  </article>
 </main>
+<footer><div class="kap">© 2026 Sercan Yiğit</div></footer>
 </body>
 </html>
