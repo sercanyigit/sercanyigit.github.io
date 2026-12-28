@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sercan Yiğit — Mobil Oyunlar</title>
-<meta name="description" content="Sercan Yiğit tarafından geliştirilen mobil oyunlar: Frogmaster, Superminer, Recoil ve Pivot Rush.">
+<meta name="description" content="Sercan Yiğit tarafından geliştirilen mobil oyunlar: Frogmaster, Superminer, Recoil, Pivot Rush ve Spin Goal.">
 <meta name="theme-color" content="#0b1729">
 <link rel="canonical" href="https://sercanyigit.github.io/">
 <link rel="icon" href="img/frogmaster-ikon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
   .kap, .ic { width: min(1080px, 100% - 48px); margin-inline: auto; }
 
   /* Gece gökyüzü: başlıktan ilk oyuna kesintisiz iner */
-  header { position: relative; background: #0b1729; padding: 72px 0 0; }
+  header { position: relative; background: #0b1729; padding: 72px 0 36px; }
   header::after { content: ""; position: absolute; inset: 0 0 0 55%; pointer-events: none;
     background-image:
       radial-gradient(circle at 8% 22%, #fff 1.5px, transparent 2.2px),
@@ -53,24 +53,50 @@
   .recoil     { --zemin: #150f3d; --yazi: #fff; --soluk: #bdb8ea; --cerceve: #45e6ff; --dugme: #45e6ff; --dugme-yazi: #0c0828; }
   .pivotrush  { --zemin: #ff6b1a; --yazi: #17181b; --soluk: #38200f; --cerceve: #17181b; --dugme: #17181b; --dugme-yazi: #fff; }
 
+  .spingoal   { --zemin: #1f7a3d; --yazi: #fff; --soluk: #d3f0dc; --cerceve: #17213c; --dugme: #ffc93c; --dugme-yazi: #17213c; }
+
+  /* Her satırda 2 oyun; sayı tekse sonuncusu satırı tek başına kaplar */
+  main { display: grid; grid-template-columns: 1fr 1fr; }
+  .oyun { display: grid; }
+  .oyun:where(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+  .oyun:where(:not(:last-child:nth-child(odd))) .ic { grid-template-columns: 112px 1fr 200px; gap: 22px; width: min(596px, 100% - 48px); }
+  .oyun:where(:nth-child(odd):not(:last-child)) .ic { margin-inline: auto 24px; }
+  .oyun:where(:nth-child(even)) .ic { margin-inline: 24px auto; }
+  .oyun:where(:not(:last-child:nth-child(odd))) .ikon { width: 112px; height: 112px; border-radius: 26px; }
+  .oyun:where(:not(:last-child:nth-child(odd))) .sahne { width: 200px; height: 270px; }
+  .oyun:where(:not(:last-child:nth-child(odd))) h2 { font-size: 2.1rem; }
+  .kap, .oyun:where(:last-child:nth-child(odd)) .ic { width: min(1240px, 100% - 48px); }
+
   footer { padding: 34px 0 40px; color: #b9bcc2; font-weight: 600; position: relative; }
   footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px;
     background: repeating-linear-gradient(-45deg, #17181b 0 14px, #ffc93c 14px 28px); }
 
+  /* Dar ekran: ikon yazının üstüne geçer */
+  @media (max-width: 1240px) {
+    .oyun:where(:not(:last-child:nth-child(odd))) .ic { grid-template-columns: 1fr 190px; grid-template-rows: auto 1fr; gap: 0 20px; width: auto; }
+    .oyun .ic { margin-inline: 24px; }
+    .oyun:where(:not(:last-child:nth-child(odd))) .ikon { width: 96px; height: 96px; border-radius: 22px; margin-top: 32px; }
+    .oyun:where(:not(:last-child:nth-child(odd))) .yazi { padding: 18px 0 32px; align-self: start; }
+    .oyun:where(:not(:last-child:nth-child(odd))) .sahne { grid-area: 1 / 2 / 3 / 3; width: 190px; height: 290px; }
+    .oyun:where(:last-child:nth-child(odd)) .ic { width: auto; }
+  }
   @media (max-width: 860px) {
-    .ic { grid-template-columns: 112px 1fr; gap: 24px; min-height: 0; }
-    .ikon { width: 112px; height: 112px; border-radius: 26px; }
-    .sahne { display: none; }
+    .oyun .sahne { display: none; }
+    .oyun:where(:not(:last-child:nth-child(odd))) .ic { grid-template-columns: 1fr; min-height: 0; }
+    .oyun:where(:last-child:nth-child(odd)) .ic { grid-template-columns: 96px 1fr; gap: 24px; min-height: 0; }
+    .oyun:where(:last-child:nth-child(odd)) .ikon { width: 96px; height: 96px; border-radius: 22px; }
   }
   @media (max-width: 520px) {
-    header { padding: 52px 0 0; }
+    header { padding: 52px 0 24px; }
     header::after { inset: 0 0 auto; height: 48px; }
-    .kap, .ic { width: calc(100% - 36px); }
-    .ic { grid-template-columns: 80px 1fr; gap: 18px; align-items: start; }
-    .ikon { width: 80px; height: 80px; border-radius: 19px; margin-top: 32px; box-shadow: 0 0 0 3px var(--cerceve); }
-    .yazi { padding: 30px 0 34px; }
-    .yazi p { font-size: 1.03rem; }
+    .kap { width: calc(100% - 32px); }
+    .oyun .ic { margin-inline: 16px; }
+    .oyun .ikon { width: 80px; height: 80px; border-radius: 19px; box-shadow: 0 0 0 3px var(--cerceve); }
+    .oyun:where(:last-child:nth-child(odd)) .ic { grid-template-columns: 80px 1fr; gap: 18px; }
+    .oyun h2 { font-size: clamp(1.4rem, 7vw, 1.75rem); }
+    .yazi p { font-size: 1rem; }
     .yazi .en { font-size: .9rem; }
+    .dugme { margin-top: 18px; padding: 11px 3vw; font-size: clamp(.72rem, 3.7vw, .875rem); white-space: nowrap; }
   }
 </style>
 </head>
@@ -131,6 +157,19 @@
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.pivotrush" aria-label="Pivot Rush: Google Play'de aç">Google Play'de aç</a>
       </div>
       <img class="sahne" src="img/pivotrush-oyun.svg" width="270" height="297" alt="Pivot Rush oyunundan bir sahne">
+    </div>
+  </article>
+
+  <article class="oyun spingoal">
+    <div class="ic">
+      <img class="ikon" src="img/spingoal-ikon.webp" width="144" height="144" alt="Spin Goal uygulama ikonu">
+      <div class="yazi">
+        <h2>Spin Goal</h2>
+        <p>Sırayla vur, gol at! Arkadaşınla ya da telefona karşı 11'e 11 parmak futbolu.</p>
+        <p class="en" lang="en">Take turns, score goals! 11-a-side finger football vs a friend or the phone.</p>
+        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.spingoal" aria-label="Spin Goal: Google Play'de aç">Google Play'de aç</a>
+      </div>
+      <img class="sahne" src="img/spingoal-oyun.webp" width="270" height="297" alt="Spin Goal oyunundan bir sahne">
     </div>
   </article>
 </main>
