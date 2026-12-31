@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sercan Yiğit — Mobil Oyunlar</title>
-<meta name="description" content="Sercan Yiğit tarafından geliştirilen mobil oyunlar: Frogmaster, Superminer, Recoil, Pivot Rush, Spin Goal, Sundeck, Prism Arc, Jelly Pulse ve Fropuff.">
+<meta name="description" content="Sercan Yiğit tarafından geliştirilen mobil oyunlar: Frogmaster, Superminer, Recoil, Pivot Rush, Spin Goal, Sundeck, Prism Arc, Jelly Pulse, Fropuff, Mass Split ve Pendulum Shift.">
 <meta name="theme-color" content="#0b1729">
 <link rel="canonical" href="https://sercanyigit.github.io/">
 <link rel="icon" href="img/frogmaster-ikon.svg" type="image/svg+xml">
@@ -33,6 +33,23 @@
   h1 { font-size: clamp(1.85rem, 5.35vw, 3.35rem); font-weight: 900; line-height: 1; letter-spacing: -.025em; }
   header p { margin-top: 10px; font-size: 1.25rem; font-weight: 600; color: #cfe6ee; }
 
+  /* Oyun arama */
+  .ust { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; }
+  .ara { position: relative; flex: 0 1 320px; }
+  .ara[hidden] { display: none; }
+  .ara svg { position: absolute; left: 18px; top: 50%; translate: 0 -50%; color: #5fe0cf; pointer-events: none; }
+  .ara input { width: 100%; height: 52px; padding: 0 18px 0 52px; border: 2px solid #3d6680; border-radius: 999px;
+               background: #12263f; color: #fff; font: 700 1.0625rem Nunito, system-ui, sans-serif; -webkit-appearance: none; appearance: none; color-scheme: dark; }
+  .ara input::-webkit-search-cancel-button { filter: grayscale(1) brightness(2.4); cursor: pointer; }
+  .ara input::placeholder { color: #a9c6d3; opacity: 1; }
+  .ara input:focus { outline: 3px solid #5fe0cf; outline-offset: 1px; border-color: transparent; }
+  .bos { padding: 56px 24px 64px; text-align: center; font-size: 1.25rem; font-weight: 700; background: #12263f; }
+  .bos span { display: block; margin-bottom: 18px; overflow-wrap: anywhere; }
+  .bos button { padding: 12px 22px; border: 0; border-radius: 999px; background: #5fe0cf; color: #0b1729; font: 800 1rem Nunito, system-ui, sans-serif; cursor: pointer; }
+  .bos button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .bos[hidden] { display: none; }
+  .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
   .oyun { position: relative; background: var(--zemin); color: var(--yazi); overflow: hidden; }
   .ic { display: grid; grid-template-columns: 144px 1fr 270px; gap: 36px; align-items: center; min-height: 340px; }
   .ikon { display: block; width: 144px; height: 144px; border-radius: 32px; box-shadow: 0 0 0 4px var(--cerceve); }
@@ -40,6 +57,7 @@
   h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 900; line-height: 1.05; letter-spacing: -.015em; }
   .yazi p { max-width: 44ch; margin-top: 10px; font-size: 1.125rem; font-weight: 700; }
   .yazi .en { margin-top: 4px; font-size: .95rem; font-weight: 600; color: var(--soluk); }
+  .yazi .surum { margin-top: 6px; font-size: .95rem; font-weight: 800; color: var(--soluk); }
   .sahne { display: block; align-self: end; width: 270px; height: 297px; object-fit: cover; object-position: top;
            border: 6px solid var(--cerceve); border-bottom: 0; border-radius: 28px 28px 0 0; }
   .dugme { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px;
@@ -58,6 +76,8 @@
   .prismarc   { --zemin: #49309a; --yazi: #fff; --soluk: #d3c8fb; --cerceve: #b9f3ff; --dugme: #b9f3ff; --dugme-yazi: #23144f; }
   .jellypulse { --zemin: #075a80; --yazi: #fff; --soluk: #bfe3f2; --cerceve: #ff9d45; --dugme: #ff9d45; --dugme-yazi: #06283c; }
   .fropuff    { --zemin: #ffbe1f; --yazi: #1d1650; --soluk: #43350f; --cerceve: #fff; --dugme: #4a27c9; --dugme-yazi: #fff; }
+  .masssplit  { --zemin: #a63a22; --yazi: #fff; --soluk: #ffd9c4; --cerceve: #f6e3c5; --dugme: #f6e3c5; --dugme-yazi: #4a1a0e; }
+  .pendulumshift { --zemin: #2a1566; --yazi: #fff; --soluk: #cdbff5; --cerceve: #ff6fa5; --dugme: #ff6fa5; --dugme-yazi: #230b3d; }
 
   /* Her satırda 2 oyun; sayı tekse sonuncusu satırı tek başına kaplar */
   main { display: grid; grid-template-columns: 1fr 1fr; }
@@ -94,6 +114,8 @@
     header { padding: 52px 0 24px; }
     header::after { inset: 0 0 auto; height: 48px; }
     .kap { width: calc(100% - 32px); }
+    .ara { flex: 1 0 100%; }
+    .ara input { height: 48px; }
     .oyun .ic { margin-inline: 16px; }
     .oyun .ikon { width: 80px; height: 80px; border-radius: 19px; box-shadow: 0 0 0 3px var(--cerceve); }
     .oyun:where(:last-child:nth-child(odd)) .ic { grid-template-columns: 80px 1fr; gap: 18px; }
@@ -106,9 +128,15 @@
 </head>
 <body>
 <header>
-  <div class="kap">
-    <h1>Sercan Yiğit</h1>
-    <p>Mobil oyunlar</p>
+  <div class="kap ust">
+    <div>
+      <h1>Sercan Yiğit</h1>
+      <p>Mobil oyunlar</p>
+    </div>
+    <form class="ara" role="search" id="ara" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="Oyun ara" aria-label="Oyun ismine göre ara" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    </form>
   </div>
 </header>
 <main>
@@ -117,6 +145,7 @@
       <img class="ikon" src="img/frogmaster-ikon.svg" width="144" height="144" alt="Frogmaster uygulama ikonu">
       <div class="yazi">
         <h2>Frogmaster</h2>
+        <p class="surum">Sürüm 1.1.1</p>
         <p>Dokun, kıvrık dilini fırlat, böcekleri yakala. Kırmızı halkalılardan kaç!</p>
         <p class="en" lang="en">Flick your curly tongue, catch the bugs and dodge the red-ringed ones.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.frogmaster" aria-label="Frogmaster: Google Play'de aç">Google Play'de aç</a>
@@ -130,6 +159,7 @@
       <img class="ikon" src="img/superminer-ikon.svg" width="144" height="144" alt="Superminer uygulama ikonu">
       <div class="yazi">
         <h2>Superminer</h2>
+        <p class="surum">Sürüm 1.9.0</p>
         <p>Kazmanı sapan gibi fırlat, kayaları kır, elmasları topla ve derine in!</p>
         <p class="en" lang="en">Fling your pickaxe like a slingshot, smash rocks and dig deeper.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.superminer" aria-label="Superminer: Google Play'de aç">Google Play'de aç</a>
@@ -143,6 +173,7 @@
       <img class="ikon" src="img/recoil-ikon.svg" width="144" height="144" alt="Recoil uygulama ikonu">
       <div class="yazi">
         <h2>Recoil</h2>
+        <p class="surum">Sürüm 1.0.2</p>
         <p>Dokun, geri tep, yüksel! Alevlerden kaç, neon engellerin arasından tırman.</p>
         <p class="en" lang="en">Tap, recoil and rise. Escape the flames and climb past neon obstacles.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.recoil" aria-label="Recoil: Google Play'de aç">Google Play'de aç</a>
@@ -156,6 +187,7 @@
       <img class="ikon" src="img/pivotrush-ikon.svg" width="144" height="144" alt="Pivot Rush uygulama ikonu">
       <div class="yazi">
         <h2>Pivot Rush</h2>
+        <p class="surum">Sürüm 1.2.0</p>
         <p>Basılı tut, köşedeki pivota kilitlen, savrul ve tam zamanında bırak!</p>
         <p class="en" lang="en">Hold to hook the corner pivot, swing around and let go in time.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.pivotrush" aria-label="Pivot Rush: Google Play'de aç">Google Play'de aç</a>
@@ -169,6 +201,7 @@
       <img class="ikon" src="img/spingoal-ikon.webp" width="144" height="144" alt="Spin Goal uygulama ikonu">
       <div class="yazi">
         <h2>Spin Goal</h2>
+        <p class="surum">Sürüm 1.11</p>
         <p>Sırayla vur, gol at! Arkadaşınla ya da telefona karşı 11'e 11 parmak futbolu.</p>
         <p class="en" lang="en">Take turns, score goals! 11-a-side finger football vs a friend or the phone.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.spingoal" aria-label="Spin Goal: Google Play'de aç">Google Play'de aç</a>
@@ -182,6 +215,7 @@
       <img class="ikon" src="img/sundeck-ikon.webp" width="144" height="144" alt="Sundeck uygulama ikonu">
       <div class="yazi">
         <h2>Sundeck</h2>
+        <p class="surum">Sürüm 1.3.2</p>
         <p>Robotlarını yerleştir, güneşten enerji topla, uzay üssünü patronlardan koru!</p>
         <p class="en" lang="en">Place your robots, harvest sunlight and guard your space base from huge bosses.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.sundeck" aria-label="Sundeck: Google Play'de aç">Google Play'de aç</a>
@@ -195,6 +229,7 @@
       <img class="ikon" src="img/prismarc-ikon.webp" width="144" height="144" alt="Prism Arc uygulama ikonu">
       <div class="yazi">
         <h2>Prism Arc</h2>
+        <p class="surum">Sürüm 2.7</p>
         <p>Cam tünelde hızla uç, ışınını ateşle, prizmaları kır ve dev bossları yen.</p>
         <p class="en" lang="en">Race a glass tunnel, fire your beam, shatter prisms and beat giant bosses.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.prismarc" aria-label="Prism Arc: Google Play'de aç">Google Play'de aç</a>
@@ -208,6 +243,7 @@
       <img class="ikon" src="img/jellypulse-ikon.webp" width="144" height="144" alt="Jelly Pulse uygulama ikonu">
       <div class="yazi">
         <h2>Jelly Pulse</h2>
+        <p class="surum">Sürüm 1.1.0</p>
         <p>Tek parmakla süzül, neon halkalardan geç, denizanası sürünü derinlerde koru.</p>
         <p class="en" lang="en">Glide with one finger, thread neon rings and keep your jellyfish swarm alive.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.jellypulse" aria-label="Jelly Pulse: Google Play'de aç">Google Play'de aç</a>
@@ -221,6 +257,7 @@
       <img class="ikon" src="img/fropuff-ikon.webp" width="144" height="144" alt="Fropuff uygulama ikonu">
       <div class="yazi">
         <h2>Fropuff</h2>
+        <p class="surum">Sürüm 1.0.4</p>
         <p>Buz ol, kır. Su ol, süzül. Bulut ol, uç. 100 bölüm ve 20 boss seni bekliyor.</p>
         <p class="en" lang="en">Smash as ice, slip through as water, fly as a cloud. 100 levels, 20 bosses.</p>
         <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.fropuff" aria-label="Fropuff: Google Play'de aç">Google Play'de aç</a>
@@ -228,7 +265,65 @@
       <img class="sahne" src="img/fropuff-oyun.webp" width="270" height="297" alt="Fropuff oyunundan bir sahne">
     </div>
   </article>
+
+  <article class="oyun masssplit">
+    <div class="ic">
+      <img class="ikon" src="img/masssplit-ikon.webp" width="144" height="144" alt="Mass Split uygulama ikonu">
+      <div class="yazi">
+        <h2>Mass Split</h2>
+        <p class="surum">Sürüm 1.0.1</p>
+        <p>Küreyi ikiye böl, ağırlığı kaydır, duvarı kır, camdan süzül. Tek parmakla oyna!</p>
+        <p class="en" lang="en">Split the ball, shift its weight, smash walls and glide over glass. One finger!</p>
+        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.masssplit" aria-label="Mass Split: Google Play'de aç">Google Play'de aç</a>
+      </div>
+      <img class="sahne" src="img/masssplit-oyun.webp" width="270" height="297" alt="Mass Split oyunundan bir sahne">
+    </div>
+  </article>
+
+  <article class="oyun pendulumshift">
+    <div class="ic">
+      <img class="ikon" src="img/pendulumshift-ikon.webp" width="144" height="144" alt="Pendulum Shift uygulama ikonu">
+      <div class="yazi">
+        <h2>Pendulum Shift</h2>
+        <p class="surum">Sürüm 1.0.3</p>
+        <p>Tek dokunuşla halkaya kilitlen. 10 sarkaç, 10 renk dünyası, sonsuz bölüm.</p>
+        <p class="en" lang="en">Tap to lock onto the ring. 10 pendulums, 10 neon worlds, endless levels.</p>
+        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.pendulumshift" aria-label="Pendulum Shift: Google Play'de aç">Google Play'de aç</a>
+      </div>
+      <img class="sahne" src="img/pendulumshift-oyun.webp" width="270" height="297" alt="Pendulum Shift oyunundan bir sahne">
+    </div>
+  </article>
 </main>
+<p class="bos" id="bos" hidden><span></span> <button type="button">Tüm oyunları göster</button></p>
+<p class="gizli" id="durum" role="status"></p>
 <footer><div class="kap">© 2026 Sercan Yiğit</div></footer>
+<script>
+  // İsme göre arama: uymayan oyunlar listeden çıkarılır, ikili düzen kendiliğinden yeniden kurulur
+  (function () {
+    var form = document.getElementById('ara'), kutu = form.querySelector('input'),
+        liste = document.querySelector('main'), bos = document.getElementById('bos'), durum = document.getElementById('durum');
+    // Büyük/küçük harf, Türkçe karakter ve boşluk farkı aramayı etkilemez
+    function sade(m) {
+      return m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]/g, '');
+    }
+    var oyunlar = Array.from(liste.querySelectorAll('.oyun')).map(function (el) {
+      return { el: el, ad: sade(el.querySelector('h2').textContent) };
+    });
+    function suz() {
+      var yazi = kutu.value.trim(), q = sade(yazi);
+      var uyan = oyunlar.filter(function (o) { return !yazi || (q && o.ad.includes(q)); });
+      liste.replaceChildren.apply(liste, uyan.map(function (o) { return o.el; }));
+      bos.hidden = uyan.length > 0;
+      bos.firstElementChild.textContent = '“' + yazi + '” adında bir oyun yok.';
+      durum.textContent = yazi ? uyan.length + ' oyun bulundu' : '';
+    }
+    kutu.addEventListener('input', suz);
+    kutu.addEventListener('keydown', function (e) { if (e.key === 'Escape') { kutu.value = ''; suz(); } });
+    form.addEventListener('submit', function (e) { e.preventDefault(); kutu.blur(); });
+    bos.querySelector('button').addEventListener('click', function () { kutu.value = ''; suz(); kutu.focus(); });
+    form.hidden = false;
+    if (kutu.value) suz();
+  })();
+</script>
 </body>
 </html>
