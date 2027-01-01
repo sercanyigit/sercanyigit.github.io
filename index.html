@@ -53,18 +53,25 @@
   .oyun { position: relative; background: var(--zemin); color: var(--yazi); overflow: hidden; }
   .ic { display: grid; grid-template-columns: 144px 1fr 270px; gap: 36px; align-items: center; min-height: 340px; }
   .ikon { display: block; width: 144px; height: 144px; border-radius: 32px; box-shadow: 0 0 0 4px var(--cerceve); }
-  .yazi { padding: 40px 0; }
+  /* Düğmeler yazının bittiği yere göre değil, kutunun altına hizalanır */
+  .yazi { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; padding: 40px 0; }
   h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 900; line-height: 1.05; letter-spacing: -.015em; }
   .yazi p { max-width: 44ch; margin-top: 10px; font-size: 1.125rem; font-weight: 700; }
-  .yazi .en { margin-top: 4px; font-size: .95rem; font-weight: 600; color: var(--soluk); }
+  .yazi .en { margin: 4px 0 22px; font-size: .95rem; font-weight: 600; color: var(--soluk); }
   .yazi .surum { margin-top: 6px; font-size: .95rem; font-weight: 800; color: var(--soluk); }
   .sahne { display: block; align-self: end; width: 270px; height: 297px; object-fit: cover; object-position: top;
            border: 6px solid var(--cerceve); border-bottom: 0; border-radius: 28px 28px 0 0; }
-  .dugme { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px;
+  .dugme { display: inline-block; margin-top: auto; padding: 12px 22px; border-radius: 999px;
            background: var(--dugme); color: var(--dugme-yazi); font-weight: 800; text-decoration: none; }
   .dugme::after { content: ""; position: absolute; inset: 0; } /* şeridin tamamı tıklanır */
   .oyun:hover .dugme { text-decoration: underline; text-underline-offset: 4px; }
   .dugme:focus-visible { outline: 3px solid var(--yazi); outline-offset: 4px; }
+  /* İki mağazalı oyunlar: şerit tek mağazaya gitmez, her düğme kendi bağlantısını açar */
+  .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+  .dugmeler .dugme { margin-top: 0; min-width: 182px; text-align: center; }
+  .dugmeler .dugme::after { content: none; }
+  .dugme.ios { background: transparent; color: var(--yazi); box-shadow: inset 0 0 0 2px var(--dugme); }
+  .oyun:hover .dugmeler .dugme:not(:hover) { text-decoration: none; }
 
   .frogmaster { --zemin: linear-gradient(#0b1729, #14405a); --yazi: #fff; --soluk: #b5d3dd; --cerceve: #5fe0cf; --dugme: #5fe0cf; --dugme-yazi: #0b1729; }
   .superminer { --zemin: #7d4128; --yazi: #fff6e6; --soluk: #f3d3b8; --cerceve: #ffc93c; --dugme: #ffc93c; --dugme-yazi: #3a1c10; }
@@ -100,7 +107,7 @@
     .oyun:where(:not(:last-child:nth-child(odd))) .ic { grid-template-columns: 1fr 190px; grid-template-rows: auto 1fr; gap: 0 20px; width: auto; }
     .oyun .ic { margin-inline: 24px; }
     .oyun:where(:not(:last-child:nth-child(odd))) .ikon { width: 96px; height: 96px; border-radius: 22px; margin-top: 32px; }
-    .oyun:where(:not(:last-child:nth-child(odd))) .yazi { padding: 18px 0 32px; align-self: start; }
+    .oyun:where(:not(:last-child:nth-child(odd))) .yazi { padding: 18px 0 32px; }
     .oyun:where(:not(:last-child:nth-child(odd))) .sahne { grid-area: 1 / 2 / 3 / 3; width: 190px; height: 290px; }
     .oyun:where(:last-child:nth-child(odd)) .ic { width: auto; }
   }
@@ -122,7 +129,9 @@
     .oyun h2 { font-size: clamp(1.4rem, 7vw, 1.75rem); }
     .yazi p { font-size: 1rem; }
     .yazi .en { font-size: .9rem; }
-    .dugme { margin-top: 18px; padding: 11px 3vw; font-size: clamp(.72rem, 3.7vw, .875rem); white-space: nowrap; }
+    .dugme { padding: 11px 3vw; font-size: clamp(.72rem, 3.7vw, .875rem); white-space: nowrap; }
+    .dugmeler { display: inline-grid; gap: 10px; }
+    .dugmeler .dugme { min-width: 0; }
   }
 </style>
 </head>
@@ -148,7 +157,10 @@
         <p class="surum">Sürüm 1.1.1</p>
         <p>Dokun, kıvrık dilini fırlat, böcekleri yakala. Kırmızı halkalılardan kaç!</p>
         <p class="en" lang="en">Flick your curly tongue, catch the bugs and dodge the red-ringed ones.</p>
-        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.frogmaster" aria-label="Frogmaster: Google Play'de aç">Google Play'de aç</a>
+        <div class="dugmeler">
+          <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.frogmaster" aria-label="Frogmaster: Google Play'de aç">Google Play'de aç</a>
+          <a class="dugme ios" href="https://apps.apple.com/tr/app/frogmaster-bug-hunt/id6853596235" aria-label="Frogmaster: App Store'da aç">App Store'da aç</a>
+        </div>
       </div>
       <img class="sahne" src="img/frogmaster-oyun.svg" width="270" height="297" alt="Frogmaster oyunundan bir sahne">
     </div>
@@ -162,7 +174,10 @@
         <p class="surum">Sürüm 1.9.0</p>
         <p>Kazmanı sapan gibi fırlat, kayaları kır, elmasları topla ve derine in!</p>
         <p class="en" lang="en">Fling your pickaxe like a slingshot, smash rocks and dig deeper.</p>
-        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.superminer" aria-label="Superminer: Google Play'de aç">Google Play'de aç</a>
+        <div class="dugmeler">
+          <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.superminer" aria-label="Superminer: Google Play'de aç">Google Play'de aç</a>
+          <a class="dugme ios" href="https://apps.apple.com/tr/app/superminer-coal-master/id6853569871" aria-label="Superminer: App Store'da aç">App Store'da aç</a>
+        </div>
       </div>
       <img class="sahne" src="img/superminer-oyun.svg" width="270" height="297" alt="Superminer oyunundan bir sahne">
     </div>
@@ -176,7 +191,10 @@
         <p class="surum">Sürüm 1.0.2</p>
         <p>Dokun, geri tep, yüksel! Alevlerden kaç, neon engellerin arasından tırman.</p>
         <p class="en" lang="en">Tap, recoil and rise. Escape the flames and climb past neon obstacles.</p>
-        <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.recoil" aria-label="Recoil: Google Play'de aç">Google Play'de aç</a>
+        <div class="dugmeler">
+          <a class="dugme" href="https://play.google.com/store/apps/details?id=com.sercanyigit.recoil" aria-label="Recoil: Google Play'de aç">Google Play'de aç</a>
+          <a class="dugme ios" href="https://apps.apple.com/tr/app/recoil-neon-jump/id6853503094" aria-label="Recoil: App Store'da aç">App Store'da aç</a>
+        </div>
       </div>
       <img class="sahne" src="img/recoil-oyun.svg" width="270" height="297" alt="Recoil oyunundan bir sahne">
     </div>
